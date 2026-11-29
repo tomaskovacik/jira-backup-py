@@ -17,6 +17,11 @@ ENV PLAYWRIGHT_BROWSERS_PATH=/ms-playwright
 # --only-binary=:all: requires prebuilt wheels for every dependency, so no
 # package's setup.py/build backend ever executes during the image build.
 COPY requirements.txt .
+# Playwright's bundled node binary needs libatomic1 just to start, and it is
+# no longer part of the python:3.15-slim base image.
+RUN apt-get update && \
+    apt-get install -y --no-install-recommends libatomic1 && \
+    rm -rf /var/lib/apt/lists/*
 RUN pip install --no-cache-dir --only-binary=:all: -r requirements.txt && \
     playwright install --with-deps chromium && \
     chmod -R o+rX /ms-playwright
