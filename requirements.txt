@@ -1,4 +1,4 @@
-boto3==1.43.122
+boto3==1.44.12
 google-cloud-storage==3.17.1
 azure-storage-blob==12.31.1
 PyYAML==6.0.4
